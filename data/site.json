@@ -44,6 +44,37 @@
       "score": "2-0"
     }
   ],
-  "diaspora": [],
+  "diaspora": [
+    {
+      "joueur": "Junior Kadile",
+      "club": "Lens",
+      "championnat": "France",
+      "actu": "Buteur face à la Sierra Leone à Casablanca (1-1)"
+    },
+    {
+      "joueur": "Arthur Masuaku",
+      "club": "Konyaspor",
+      "championnat": "Turquie",
+      "actu": "Passeur décisif contre la Sierra Leone (3-1)"
+    },
+    {
+      "joueur": "Noah Sadiki",
+      "club": "Sunderland",
+      "championnat": "Angleterre",
+      "actu": "Convoqué pour les matchs contre la Sierra Leone (nov. 2026)"
+    },
+    {
+      "joueur": "Ngal Ayel Mukau",
+      "club": "Lille",
+      "championnat": "France",
+      "actu": "Convoqué pour les matchs contre la Sierra Leone (nov. 2026)"
+    },
+    {
+      "joueur": "Ezechiel Banzuzi",
+      "club": "RB Leipzig",
+      "championnat": "Allemagne",
+      "actu": "Convoqué pour les matchs contre la Sierra Leone (nov. 2026)"
+    }
+  ],
   "linafoot": []
 }
