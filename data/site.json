@@ -94,5 +94,26 @@
       "actu": "Convoqué pour les matchs contre la Sierra Leone (nov. 2026)"
     }
   ],
-  "linafoot": []
+  "linafoot": [
+    {
+      "journee": "Gr. A · 13/12",
+      "match": "AS Saint Luc – TP Mazembe",
+      "score": "1-2"
+    },
+    {
+      "journee": "Gr. A · 13/12",
+      "match": "Sanga Balende – FC Saint-Éloi Lupopo",
+      "score": "1-0"
+    },
+    {
+      "journee": "Gr. B · 13/12",
+      "match": "FC Novakin – FC MK",
+      "score": "2-0"
+    },
+    {
+      "journee": "Gr. B · 13/12",
+      "match": "AS Étoile du Congo – FC Renaissance du Congo",
+      "score": "1-0"
+    }
+  ]
 }
