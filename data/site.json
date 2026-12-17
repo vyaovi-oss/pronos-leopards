@@ -46,6 +46,24 @@
   ],
   "diaspora": [
     {
+      "joueur": "Yoane Wissa",
+      "club": "Newcastle United",
+      "championnat": "Angleterre",
+      "actu": "Buteur contre la Sierra Leone (3-1)"
+    },
+    {
+      "joueur": "Edo Kayembe",
+      "club": "Watford",
+      "championnat": "Angleterre (D2)",
+      "actu": "Buteur contre la Sierra Leone (3-1)"
+    },
+    {
+      "joueur": "Nathanaël Mbuku",
+      "club": "Saint-Trond",
+      "championnat": "Belgique",
+      "actu": "Passeur décisif contre la Sierra Leone (3-1)"
+    },
+    {
       "joueur": "Junior Kadile",
       "club": "Lens",
       "championnat": "France",
