@@ -1,0 +1,116 @@
+/* Pronos Léopards – couleurs de la RDC */
+:root{
+  --bleu:#0a7fd8; --bleu-f:#0b1f3a; --rouge:#ce1021; --jaune:#f7d618;
+  --texte:#1b2230; --gris:#5f6b7a; --fond:#f3f6fa; --blanc:#fff; --trait:#dde4ee;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.65 "Segoe UI",Tahoma,Verdana,sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--bleu)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--bleu-f)}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);margin:0 0 .4em}
+h2{font-size:1.45rem;margin:1.6em 0 .5em;padding-left:12px;border-left:5px solid var(--rouge)}
+h3{font-size:1.12rem;margin:0 0 .3em}
+
+/* Bandeau 18+ */
+.bandeau18{background:var(--rouge);color:#fff;font-size:.82rem;text-align:center;padding:5px 10px}
+
+/* En-tête */
+.entete{background:var(--bleu-f);color:#fff;position:relative}
+.entete::after{content:"";display:block;height:6px;background:linear-gradient(100deg,var(--bleu) 0 45%,var(--jaune) 45% 48%,var(--rouge) 48% 52%,var(--jaune) 52% 55%,var(--bleu) 55%)}
+.entete-in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.marque{color:#fff;text-decoration:none;font-family:Georgia,serif;font-size:1.35rem;display:flex;align-items:center;gap:8px}
+.marque em{font-style:normal;color:var(--jaune)}
+.menu-btn{display:none;background:none;border:2px solid #fff3;color:#fff;border-radius:6px;font-size:1rem;padding:6px 10px;cursor:pointer}
+.menu{display:flex;flex-wrap:wrap;gap:2px}
+.menu a{color:#dbe6f5;text-decoration:none;padding:7px 11px;font-size:.92rem;border-bottom:3px solid transparent}
+.menu a:hover,.menu a[aria-current]{color:#fff;border-bottom-color:var(--jaune)}
+@media(max-width:900px){.menu-btn{display:block}.menu{display:none;width:100%;flex-direction:column}.ouvert .menu{display:flex}}
+
+/* Mise en page : contenu + colonne */
+.page{max-width:1180px;margin:0 auto;padding:26px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:30px;align-items:start}
+@media(max-width:900px){.page{grid-template-columns:1fr}}
+.colonne{position:sticky;top:14px;display:grid;gap:16px}
+@media(max-width:900px){.colonne{position:static}}
+.bloc{background:var(--blanc);border:1px solid var(--trait);border-radius:6px;padding:20px}
+.chapeau{font-size:1.08rem;color:var(--gris)}
+
+/* Carte code promo */
+.ticket{background:var(--bleu-f);color:#fff;border-radius:6px;padding:20px;text-align:center;position:relative;overflow:hidden}
+.ticket::before{content:"🐆";position:absolute;right:-10px;top:-14px;font-size:5rem;opacity:.12}
+.ticket p{margin:.2em 0}
+.ticket .etiquette{text-transform:uppercase;letter-spacing:2px;font-size:.75rem;color:var(--jaune)}
+.ticket .valeur{display:block;font:800 2rem/1.2 "Courier New",monospace;letter-spacing:3px;margin:10px 0;padding:10px;border:2px dashed var(--jaune);border-radius:4px}
+.ticket .mini{font-size:.78rem;color:#b8c7dc}
+.bouton{display:inline-block;background:var(--jaune);color:var(--bleu-f);font-weight:700;text-decoration:none;padding:11px 18px;border-radius:4px;border:0;cursor:pointer;font-size:1rem}
+.bouton:hover{filter:brightness(.95)}
+.bouton.plein{display:block;width:100%;margin-top:8px}
+.bouton.bleu{background:var(--bleu);color:#fff}
+.lien-copie{background:none;border:1px solid #fff6;color:#fff;border-radius:4px;padding:6px 12px;cursor:pointer;font-size:.85rem}
+
+/* Accueil */
+.une{display:grid;grid-template-columns:1fr;gap:6px}
+.raccourcis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:10px}
+.raccourci{display:block;background:var(--blanc);border:1px solid var(--trait);border-top:4px solid var(--bleu);border-radius:6px;padding:16px;text-decoration:none;color:var(--texte)}
+.raccourci:nth-child(2){border-top-color:var(--rouge)}
+.raccourci:nth-child(3){border-top-color:var(--jaune)}
+.raccourci:hover{box-shadow:0 4px 14px #0b1f3a14}
+.raccourci span{display:block;font-size:1.6rem}
+
+/* Pronostics */
+.pronos{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.pronos li{background:var(--blanc);border:1px solid var(--trait);border-radius:6px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.pronos .quand{grid-row:span 3;background:var(--fond);border-radius:4px;padding:6px 10px;text-align:center;font-size:.8rem;color:var(--gris);min-width:78px;align-self:start}
+.pronos .affiche{font-weight:700}
+.pronos .choix{color:var(--rouge);font-weight:700}
+.pronos .choix small{color:var(--gris);font-weight:400}
+.pronos .pourquoi{margin:0;color:var(--gris);font-size:.95rem}
+.filtres{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.filtres button{border:1px solid var(--trait);background:var(--blanc);border-radius:20px;padding:5px 13px;cursor:pointer;font-size:.88rem}
+.filtres button.actif{background:var(--bleu-f);color:#fff;border-color:var(--bleu-f)}
+
+/* Tableaux */
+.tableau{width:100%;border-collapse:collapse;background:var(--blanc);font-size:.94rem}
+.tableau th{background:var(--bleu-f);color:#fff;text-align:left;padding:9px 10px;font-weight:600}
+.tableau td{padding:9px 10px;border-bottom:1px solid var(--trait)}
+.tableau tr:nth-child(even) td{background:#f8fafd}
+.defile{overflow-x:auto;border:1px solid var(--trait);border-radius:6px}
+.vide{color:var(--gris);font-style:italic}
+
+/* Étapes & encadrés */
+.etapes{counter-reset:e;list-style:none;padding:0}
+.etapes li{counter-increment:e;position:relative;padding:4px 0 14px 46px}
+.etapes li::before{content:counter(e);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--bleu);color:#fff;font-weight:700;display:grid;place-items:center}
+.encadre{border-radius:6px;padding:13px 16px;margin:16px 0;background:#e8f3fc;border:1px solid #bfdcf3}
+.encadre.alerte{background:#fdecee;border-color:#f3c0c6}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+details{background:var(--blanc);border:1px solid var(--trait);border-radius:6px;padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+
+/* Bannières */
+.pub{margin:18px 0;text-align:center}
+.pub a{display:inline-block}
+.pub small{display:block;color:var(--gris);font-size:.72rem;margin-top:3px}
+
+/* Barre mobile */
+.barre-mobile{display:none}
+@media(max-width:900px){
+  body{padding-bottom:62px}
+  .barre-mobile{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bleu-f);color:#fff;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px}
+  .barre-mobile b{color:var(--jaune);letter-spacing:1px}
+}
+
+/* Pied de page */
+.pied{background:#07152a;color:#a9b8cc;font-size:.86rem}
+.pied-in{max-width:1180px;margin:0 auto;padding:26px 18px}
+.pied a{color:#dbe6f5}
+.pied strong{color:#fff}
+
+/* Emplacements de bannières supplémentaires */
+.pub-haut,.pub-bas{max-width:1180px;margin:16px auto 0;padding:0 18px}
+.pub-bas{margin:0 auto 24px}
+.colonne .pub{margin:0}
+.colonne .pub img{margin:0 auto}
+.pronos li.pub-li{display:block;background:none;border:0;padding:0}
+.pronos li.pub-li .pub{margin:4px 0}

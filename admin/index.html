@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gestion – Pronos Léopards</title>
+<style>
+ body{margin:0;font:15px/1.5 "Segoe UI",Tahoma,sans-serif;background:#eef2f7;color:#1b2230}
+ header{background:#0b1f3a;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+ header b{color:#f7d618}
+ .wrap{max-width:900px;margin:0 auto;padding:18px}
+ .box{background:#fff;border:1px solid #d6dee9;border-radius:6px;padding:16px;margin-bottom:16px}
+ .onglets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+ .onglets button{border:1px solid #c9d4e3;background:#fff;padding:8px 14px;border-radius:4px;cursor:pointer;font-size:14px}
+ .onglets button.actif{background:#0a7fd8;color:#fff;border-color:#0a7fd8}
+ label{display:block;font-size:13px;font-weight:600;margin:8px 0 3px}
+ input,textarea{width:100%;padding:8px;border:1px solid #c9d4e3;border-radius:4px;font:inherit;box-sizing:border-box}
+ textarea{min-height:70px}
+ .ligne{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+ .btn{background:#0a7fd8;color:#fff;border:0;padding:10px 16px;border-radius:4px;cursor:pointer;font-weight:600;font-size:14px}
+ .btn.jaune{background:#f7d618;color:#0b1f3a}
+ .btn.rouge{background:#ce1021;padding:4px 10px;font-size:12px}
+ .btn.gris{background:#5f6b7a;padding:4px 10px;font-size:12px}
+ .item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #e3e9f1;padding:8px 0;font-size:14px}
+ .item div:last-child{display:flex;gap:4px;flex-shrink:0}
+ #etat{font-size:14px;margin-top:8px}
+ .ok{color:#137a2f}.err{color:#ce1021}
+ small{color:#5f6b7a}
+</style>
+</head>
+<body>
+<header><span>🐆 Gestion <b>Pronos Léopards</b></span><a href="/" style="color:#dbe6f5">Voir le site →</a></header>
+<div class="wrap">
+
+ <div class="box" id="zone-cle">
+  <label for="cle">Clé GitHub (token)</label>
+  <input id="cle" type="password" placeholder="github_pat_..." autocomplete="off">
+  <small>La clé reste enregistrée uniquement dans ce navigateur. Elle ne doit avoir accès qu'au dépôt pronos-leopards.</small><br><br>
+  <button class="btn" id="charger">Se connecter et charger les données</button>
+  <div id="etat"></div>
+ </div>
+
+ <div id="espace" hidden>
+  <div class="onglets" id="onglets"></div>
+  <div class="box">
+   <h3 id="titre-form" style="margin-top:0"></h3>
+   <form id="form"></form>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">Déjà enregistrés</h3>
+   <div id="liste"></div>
+  </div>
+  <div class="box" style="text-align:center">
+   <button class="btn jaune" id="publier">📤 Publier sur le site</button>
+   <div id="etat2"></div>
+   <small>Le site se met à jour environ 1 minute après la publication.</small>
+  </div>
+ </div>
+</div>
+
+<script>
+var DEPOT = "vyaovi-oss/pronos-leopards";
+var FICHIER = "data/site.json";
+
+var SECTIONS = {
+ pronostics: { nom: "Pronostics", titre: function(x){ return x.date+" · "+x.match+" → "+x.choix; }, champs: [
+   ["date","Date (ex : 20/12/2026)"],["competition","Compétition (ex : Premier League)"],
+   ["match","Match (ex : Arsenal – Chelsea)"],["choix","Pronostic (ex : Victoire Arsenal)"],
+   ["cote","Cote (ex : 1.85)",true],["analyse","Analyse en 2 ou 3 phrases","texte"] ] },
+ leopards: { nom: "Matchs des Léopards", titre: function(x){ return x.date+" · "+x.match+(x.score?" ("+x.score+")":" (à venir)"); }, champs: [
+   ["date","Date"],["match","Match (ex : RD Congo – Sénégal)"],["competition","Compétition"],
+   ["lieu","Lieu",true],["score","Score (vide si le match n'est pas encore joué)",true] ] },
+ diaspora: { nom: "Léopards en Europe", titre: function(x){ return x.joueur+" · "+x.club; }, champs: [
+   ["joueur","Joueur"],["club","Club"],["championnat","Championnat"],["actu","Dernière actu (ex : titulaire, 1 but)","texte"] ] },
+ linafoot: { nom: "Linafoot", titre: function(x){ return "J"+x.journee+" · "+x.match+" "+x.score; }, champs: [
+   ["journee","Journée (ex : 12)"],["match","Match (ex : TP Mazembe – AS Vita Club)"],["score","Score (ex : 2-1)"] ] }
+};
+
+var donnees = null, sha = null, actuelle = "pronostics", modifie = false;
+var cle = document.getElementById("cle");
+try { cle.value = localStorage.getItem("cle_leopards") || ""; } catch(e){}
+
+function etat(id, msg, ok){ var e=document.getElementById(id); e.className = ok ? "ok" : "err"; e.textContent = msg; }
+function enc(s){ return btoa(unescape(encodeURIComponent(s))); }
+function dec(s){ return decodeURIComponent(escape(atob(s.replace(/\n/g,"")))); }
+function esc(s){ return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function api(methode, corps){
+ return fetch("https://api.github.com/repos/"+DEPOT+"/contents/"+FICHIER, {
+  method: methode,
+  headers: { "Authorization": "Bearer "+cle.value.trim(), "Accept": "application/vnd.github+json" },
+  body: corps ? JSON.stringify(corps) : undefined,
+  cache: "no-store"
+ }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.message||r.status); return j; }); });
+}
+
+document.getElementById("charger").onclick = function(){
+ if (!cle.value.trim()) return etat("etat","Colle d'abord ta clé GitHub.",false);
+ try { localStorage.setItem("cle_leopards", cle.value.trim()); } catch(e){}
+ etat("etat","Chargement…",true);
+ api("GET").then(function(j){
+  sha = j.sha; donnees = JSON.parse(dec(j.content));
+  Object.keys(SECTIONS).forEach(function(k){ if(!Array.isArray(donnees[k])) donnees[k]=[]; });
+  etat("etat","Connecté ✓",true);
+  document.getElementById("espace").hidden = false;
+  dessinerOnglets(); dessiner();
+ }).catch(function(e){ etat("etat","Erreur : "+e.message+" (vérifie la clé et le nom du dépôt)",false); });
+};
+
+function dessinerOnglets(){
+ var z = document.getElementById("onglets");
+ z.innerHTML = Object.keys(SECTIONS).map(function(k){
+  return '<button data-k="'+k+'" class="'+(k===actuelle?"actif":"")+'">'+SECTIONS[k].nom+' ('+donnees[k].length+')</button>';
+ }).join("");
+ Array.prototype.forEach.call(z.querySelectorAll("button"), function(b){
+  b.onclick = function(){ actuelle = b.dataset.k; dessinerOnglets(); dessiner(); };
+ });
+}
+
+function dessiner(){
+ var s = SECTIONS[actuelle];
+ document.getElementById("titre-form").textContent = "Ajouter : " + s.nom;
+ var f = document.getElementById("form");
+ f.innerHTML = '<div class="ligne">' + s.champs.map(function(c){
+  var champ = c[2]==="texte" ? '<textarea name="'+c[0]+'"></textarea>' : '<input name="'+c[0]+'">';
+  return '<div style="'+(c[2]==="texte"?"grid-column:1/-1":"")+'"><label>'+c[1]+'</label>'+champ+'</div>';
+ }).join("") + '</div><br><button class="btn" type="submit">➕ Ajouter en haut de la liste</button>';
+ f.onsubmit = function(ev){
+  ev.preventDefault();
+  var obj = {}, manque = false;
+  s.champs.forEach(function(c){
+   obj[c[0]] = f.elements[c[0]].value.trim();
+   if (!obj[c[0]] && !c[2]) manque = true;
+   if (!obj[c[0]] && c[2]==="texte" && actuelle==="pronostics") manque = true;
+  });
+  if (manque) return alert("Remplis tous les champs obligatoires.");
+  donnees[actuelle].unshift(obj); modifie = true;
+  dessinerOnglets(); dessiner();
+  etat("etat2","Ajouté. N'oublie pas de cliquer sur « Publier ».",true);
+ };
+ var l = document.getElementById("liste");
+ var items = donnees[actuelle];
+ l.innerHTML = items.length ? items.map(function(x,i){
+  return '<div class="item"><div>'+esc(s.titre(x))+'</div><div>'+
+   (i>0?'<button class="btn gris" data-h="'+i+'">↑</button>':'')+
+   '<button class="btn rouge" data-s="'+i+'">Supprimer</button></div></div>';
+ }).join("") : "<small>Rien pour l'instant.</small>";
+ Array.prototype.forEach.call(l.querySelectorAll("[data-s]"), function(b){
+  b.onclick = function(){ if(confirm("Supprimer cet élément ?")){ items.splice(+b.dataset.s,1); modifie=true; dessinerOnglets(); dessiner(); } };
+ });
+ Array.prototype.forEach.call(l.querySelectorAll("[data-h]"), function(b){
+  b.onclick = function(){ var i=+b.dataset.h; var t=items[i]; items[i]=items[i-1]; items[i-1]=t; modifie=true; dessiner(); };
+ });
+}
+
+document.getElementById("publier").onclick = function(){
+ etat("etat2","Publication…",true);
+ api("PUT", { message: "Mise à jour depuis /admin", content: enc(JSON.stringify(donnees,null,2)), sha: sha })
+  .then(function(j){ sha = j.content.sha; modifie = false; etat("etat2","Publié ✓ Le site sera à jour dans environ 1 minute.",true); })
+  .catch(function(e){ etat("etat2","Erreur : "+e.message,false); });
+};
+window.addEventListener("beforeunload", function(e){ if(modifie){ e.preventDefault(); e.returnValue=""; } });
+</script>
+</body>
+</html>
