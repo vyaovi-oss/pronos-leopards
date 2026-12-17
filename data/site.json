@@ -1,5 +1,30 @@
 {
-  "pronostics": [],
+  "pronostics": [
+    {
+      "date": "19/12/2026",
+      "competition": "Premier League",
+      "match": "Manchester City – Hull City",
+      "choix": "Victoire Manchester City",
+      "cote": "",
+      "analyse": "City est 2e et possède l'une des meilleures attaques du championnat, avec 30 buts en 15 matchs. Hull, promu, est solide (14 buts encaissés en 14 matchs), mais jouer à l'Etihad reste un défi. City devrait faire la différence à domicile."
+    },
+    {
+      "date": "20/12/2026",
+      "competition": "Premier League",
+      "match": "Brighton – Ipswich Town",
+      "choix": "Victoire Brighton",
+      "cote": "",
+      "analyse": "Brighton est 3e et possède la meilleure défense du championnat, avec seulement 11 buts encaissés. Ipswich est 18e, a déjà encaissé 31 buts et sort d'une défaite 3-0 à Newcastle. Avantage net à Brighton, à domicile."
+    },
+    {
+      "date": "20/12/2026",
+      "competition": "Premier League",
+      "match": "Arsenal – Manchester United",
+      "choix": "Victoire Arsenal",
+      "cote": "",
+      "analyse": "Arsenal est leader avec 34 points et n'a perdu qu'un seul match de championnat cette saison. Manchester United est 19e avec 11 points et vient de perdre à Crystal Palace. À l'Emirates, les Gunners partent clairement favoris."
+    }
+  ],
   "leopards": [
     {
       "date": "Mars 2027",
