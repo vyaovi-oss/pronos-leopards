@@ -1,6 +1,14 @@
 {
   "pronostics": [],
-  "leopards": [],
+  "leopards": [
+    {
+      "date": "24/09/2026",
+      "match": "RD Congo – Guinée équatoriale",
+      "competition": "Élim. CAN 2027 – J1",
+      "lieu": "Kinshasa",
+      "score": "2-0"
+    }
+  ],
   "diaspora": [],
   "linafoot": []
 }
