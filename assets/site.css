@@ -114,3 +114,9 @@ summary{cursor:pointer;font-weight:600}
 .colonne .pub img{margin:0 auto}
 .pronos li.pub-li{display:block;background:none;border:0;padding:0}
 .pronos li.pub-li .pub{margin:4px 0}
+
+/* Chaîne WhatsApp */
+.wa-bloc{display:flex;gap:12px;align-items:center;background:#25d366;color:#fff;text-decoration:none;border-radius:6px;padding:14px 16px;font-size:.9rem;line-height:1.35}
+.wa-bloc:hover{filter:brightness(.95)}
+.wa-flottant{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:30px;box-shadow:0 4px 14px #0003}
+@media(max-width:900px){.wa-flottant{bottom:74px;right:12px;padding:12px}.wa-flottant span{display:none}}

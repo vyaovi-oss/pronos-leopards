@@ -6,7 +6,8 @@ var CONFIG = {
   lien: "https://reffpa.com/L?tag=d_6513264m_97c_&site=6513264&ad=97",  // lien affilié dédié à ce site
   googleId: "GTM-59JJBSLR",      // ID Google (G-XXXXXXX ou GTM-XXXXXXX) – laisser vide pour l'instant
   banniereOrdi: "/img/banniere-ordi.gif",
-  banniereMobile: "/img/banniere-mobile.gif"
+  banniereMobile: "/img/banniere-mobile.gif",
+  whatsapp: "https://whatsapp.com/channel/0029Vb8ndj9GufIrQJ6QW42e"  // lien de la chaîne WhatsApp (laisser vide pour cacher les boutons)
 };
 /* ========================================================= */
 
@@ -59,6 +60,25 @@ var CONFIG = {
     zone.querySelector("a").addEventListener("click", function () { suivre("clic_banniere"); });
   }
   $$(".pub").forEach(banniere);
+
+  // 4 bis. Chaîne WhatsApp : bloc dans la colonne + bouton flottant
+  if (CONFIG.whatsapp) {
+    var ico = '<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.8 5c2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.2-.3-.5-.4z"/></svg>';
+    var col = document.querySelector(".colonne .ticket");
+    if (col) {
+      var b = document.createElement("a");
+      b.className = "wa-bloc"; b.href = CONFIG.whatsapp; b.target = "_blank"; b.rel = "noopener";
+      b.innerHTML = ico + "<span><b>Rejoindre la chaîne WhatsApp</b><br>Pronos et actu des Léopards chaque jour</span>";
+      b.addEventListener("click", function () { suivre("clic_whatsapp"); });
+      col.parentNode.insertBefore(b, col.nextSibling);
+    }
+    var f = document.createElement("a");
+    f.className = "wa-flottant"; f.href = CONFIG.whatsapp; f.target = "_blank"; f.rel = "noopener";
+    f.setAttribute("aria-label", "Rejoindre la chaîne WhatsApp");
+    f.innerHTML = ico + "<span>Chaîne WhatsApp</span>";
+    f.addEventListener("click", function () { suivre("clic_whatsapp"); });
+    document.body.appendChild(f);
+  }
 
   // 5. Menu mobile
   var mb = document.querySelector(".menu-btn");
