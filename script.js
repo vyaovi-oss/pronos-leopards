@@ -2,7 +2,7 @@
    CONFIG : c'est la SEULE partie à modifier
    ========================================================= */
 var CONFIG = {
-  code: "RDC2027",   // code promo 1xBet RDC
+  code: "FAPRONO",   // code promo 1xBet RDC
   lien: "https://reffpa.com/L?tag=d_6513264m_97c_&site=6513264&ad=97",  // lien affilié dédié à ce site
   googleId: "GTM-59JJBSLR",      // ID Google (G-XXXXXXX ou GTM-XXXXXXX) – laisser vide pour l'instant
   banniereOrdi: "/img/banniere-ordi.gif",
